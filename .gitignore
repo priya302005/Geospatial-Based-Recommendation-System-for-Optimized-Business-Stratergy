@@ -1,0 +1,24 @@
+*.tif
+*.tiff
+*.zip
+*.7z
+*.rar
+*.csv
+*.pkl
+*.h5
+*.db
+*.sqlite
+data/
+datasets/
+# Large datasets
+3bb_buildings.csv
+3b1_buildings.csv
+3b1_filtered.csv
+3a5_buildings.csv
+3a5_filtered.csv
+
+# Optional generated files
+cluster_map.html
+
+__pycache__/
+*.pyc

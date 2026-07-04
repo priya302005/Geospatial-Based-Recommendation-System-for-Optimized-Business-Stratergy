@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4d52b42c0db8101bc9796a67188e2da3 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <h3 align="center" style="font-size:18px"><b>Bubble Demand Map</b></h3>
+    <p align="center" style="font-size:12px">Bubble size = average estimated capacity | Color = zone level</p>
+    
+    
+    <div style="position: fixed; bottom: 40px; left: 40px; z-index: 9999; 
+         background: white; padding: 12px; border: 2px solid #bbb; border-radius: 8px; font-size: 13px;">
+      <b>Legend</b><br>
+      🔴 High Zone<br>
+      🟠 Medium Zone<br>
+      🔵 Low Zone<br>
+      ⭕ Bubble size = Capacity
+    </div>
+    
+    
+            <div class="folium-map" id="map_4d52b42c0db8101bc9796a67188e2da3" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4d52b42c0db8101bc9796a67188e2da3 = L.map(
+                "map_4d52b42c0db8101bc9796a67188e2da3",
+                {
+                    center: [10.982235933883135, 78.41525107222282],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_06ed33a2e3d615617b1fa928c1a1690b = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_06ed33a2e3d615617b1fa928c1a1690b.addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+            var circle_marker_7849aa3a5e53f62d6b41f8fb3ca844a9 = L.circleMarker(
+                [11.126077444036698, 79.67409953027524],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.945182854268342, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_b8429e18ab0c20018ebc7375a1077812 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1424dda1c33188b4647d34740c3d1ea7 = $(`<div id="html_1424dda1c33188b4647d34740c3d1ea7" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 0<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 109<br><b>Avg Capacity:</b> 500.1<br><b>Zone Score:</b> 265.44</div>`)[0];
+                popup_b8429e18ab0c20018ebc7375a1077812.setContent(html_1424dda1c33188b4647d34740c3d1ea7);
+            
+        
+
+        circle_marker_7849aa3a5e53f62d6b41f8fb3ca844a9.bindPopup(popup_b8429e18ab0c20018ebc7375a1077812)
+        ;
+
+        
+    
+    
+            circle_marker_7849aa3a5e53f62d6b41f8fb3ca844a9.bindTooltip(
+                `<div>
+                     Cluster 0 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_063d08667358139331faca7c0ac5be23 = L.circleMarker(
+                [12.68973767962963, 79.97459694074075],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.17404646809792, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_9bb5c766d3091a6671a0509a07e129b5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ecef04c90e678d624e04a12ebd612875 = $(`<div id="html_ecef04c90e678d624e04a12ebd612875" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 1<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 54<br><b>Avg Capacity:</b> 926.3<br><b>Zone Score:</b> 402.92</div>`)[0];
+                popup_9bb5c766d3091a6671a0509a07e129b5.setContent(html_ecef04c90e678d624e04a12ebd612875);
+            
+        
+
+        circle_marker_063d08667358139331faca7c0ac5be23.bindPopup(popup_9bb5c766d3091a6671a0509a07e129b5)
+        ;
+
+        
+    
+    
+            circle_marker_063d08667358139331faca7c0ac5be23.bindTooltip(
+                `<div>
+                     Cluster 1 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_63fdd390450779644378bd4b2dd745f9 = L.circleMarker(
+                [9.923367601507538, 78.12036955326633],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.447475711563946, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_31f4a9d90b6c8f3a240f5cc2eb6f2739 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fd4c962b3939df4dcc7e794945820f72 = $(`<div id="html_fd4c962b3939df4dcc7e794945820f72" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 2<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 199<br><b>Avg Capacity:</b> 682.19<br><b>Zone Score:</b> 392.27</div>`)[0];
+                popup_31f4a9d90b6c8f3a240f5cc2eb6f2739.setContent(html_fd4c962b3939df4dcc7e794945820f72);
+            
+        
+
+        circle_marker_63fdd390450779644378bd4b2dd745f9.bindPopup(popup_31f4a9d90b6c8f3a240f5cc2eb6f2739)
+        ;
+
+        
+    
+    
+            circle_marker_63fdd390450779644378bd4b2dd745f9.bindTooltip(
+                `<div>
+                     Cluster 2 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59e4bdb64fc0f6d124c700508633ef59 = L.circleMarker(
+                [10.37915408923077, 78.81511100769231],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.572873138344802, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_dee0d91adf4402e110e71f7732a29512 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f68639a0963cc88da21c98f199de8392 = $(`<div id="html_f68639a0963cc88da21c98f199de8392" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 3<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 65<br><b>Avg Capacity:</b> 459.34<br><b>Zone Score:</b> 222.74</div>`)[0];
+                popup_dee0d91adf4402e110e71f7732a29512.setContent(html_f68639a0963cc88da21c98f199de8392);
+            
+        
+
+        circle_marker_59e4bdb64fc0f6d124c700508633ef59.bindPopup(popup_dee0d91adf4402e110e71f7732a29512)
+        ;
+
+        
+    
+    
+            circle_marker_59e4bdb64fc0f6d124c700508633ef59.bindTooltip(
+                `<div>
+                     Cluster 3 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a30e048375b4a63a588e466c3d68e2af = L.circleMarker(
+                [10.015571667708334, 77.48146170833333],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.500312885355232, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_866e41230309d344f7ca4bc622f56fae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_848876ed764473c6bf6b24b62b205a67 = $(`<div id="html_848876ed764473c6bf6b24b62b205a67" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 4<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 96<br><b>Avg Capacity:</b> 451.6<br><b>Zone Score:</b> 238.24</div>`)[0];
+                popup_866e41230309d344f7ca4bc622f56fae.setContent(html_848876ed764473c6bf6b24b62b205a67);
+            
+        
+
+        circle_marker_a30e048375b4a63a588e466c3d68e2af.bindPopup(popup_866e41230309d344f7ca4bc622f56fae)
+        ;
+
+        
+    
+    
+            circle_marker_a30e048375b4a63a588e466c3d68e2af.bindTooltip(
+                `<div>
+                     Cluster 4 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03cfc826d69959923cc88415cd4dbd4b = L.circleMarker(
+                [11.059696118656715, 76.96582871492538],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_e9f2876a773d94c258980111d3ee28fa = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_626ea549027dca303cf67e0bc5ce9c72 = $(`<div id="html_626ea549027dca303cf67e0bc5ce9c72" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 5<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 134<br><b>Avg Capacity:</b> 220.46<br><b>Zone Score:</b> 168.58</div>`)[0];
+                popup_e9f2876a773d94c258980111d3ee28fa.setContent(html_626ea549027dca303cf67e0bc5ce9c72);
+            
+        
+
+        circle_marker_03cfc826d69959923cc88415cd4dbd4b.bindPopup(popup_e9f2876a773d94c258980111d3ee28fa)
+        ;
+
+        
+    
+    
+            circle_marker_03cfc826d69959923cc88415cd4dbd4b.bindTooltip(
+                `<div>
+                     Cluster 5 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac943c016454ada5734e03a8f276ee06 = L.circleMarker(
+                [10.738839847727274, 79.77575001681818],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.899367063252599, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_bc54aff6228e43cf5172ff9059a190d0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c065f527204a38cff527d1d46a502a58 = $(`<div id="html_c065f527204a38cff527d1d46a502a58" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 6<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 220<br><b>Avg Capacity:</b> 390.0<br><b>Zone Score:</b> 288.0</div>`)[0];
+                popup_bc54aff6228e43cf5172ff9059a190d0.setContent(html_c065f527204a38cff527d1d46a502a58);
+            
+        
+
+        circle_marker_ac943c016454ada5734e03a8f276ee06.bindPopup(popup_bc54aff6228e43cf5172ff9059a190d0)
+        ;
+
+        
+    
+    
+            circle_marker_ac943c016454ada5734e03a8f276ee06.bindTooltip(
+                `<div>
+                     Cluster 6 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d214bf0fb817945fbd380254bc950d9 = L.circleMarker(
+                [8.803551406896553, 78.13864666896552],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.412537493628673, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_1e8abc0e7721c9d66365411226283a53 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f310e9cff51bed4c363bec4ea32b6adc = $(`<div id="html_f310e9cff51bed4c363bec4ea32b6adc" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 7<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 29<br><b>Avg Capacity:</b> 553.72<br><b>Zone Score:</b> 238.89</div>`)[0];
+                popup_1e8abc0e7721c9d66365411226283a53.setContent(html_f310e9cff51bed4c363bec4ea32b6adc);
+            
+        
+
+        circle_marker_3d214bf0fb817945fbd380254bc950d9.bindPopup(popup_1e8abc0e7721c9d66365411226283a53)
+        ;
+
+        
+    
+    
+            circle_marker_3d214bf0fb817945fbd380254bc950d9.bindTooltip(
+                `<div>
+                     Cluster 7 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7295348b268f9a97065963f576ca6f32 = L.circleMarker(
+                [8.716591543589743, 77.72551177307693],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.40189233874101, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_aa50022782cce6fde26cac0cba71c6cd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a73bed08816a6cc4371875a7eebcac5f = $(`<div id="html_a73bed08816a6cc4371875a7eebcac5f" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 8<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 156<br><b>Avg Capacity:</b> 441.2<br><b>Zone Score:</b> 270.08</div>`)[0];
+                popup_aa50022782cce6fde26cac0cba71c6cd.setContent(html_a73bed08816a6cc4371875a7eebcac5f);
+            
+        
+
+        circle_marker_7295348b268f9a97065963f576ca6f32.bindPopup(popup_aa50022782cce6fde26cac0cba71c6cd)
+        ;
+
+        
+    
+    
+            circle_marker_7295348b268f9a97065963f576ca6f32.bindTooltip(
+                `<div>
+                     Cluster 8 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86744573c7976828bb45f2ecc0e477ca = L.circleMarker(
+                [10.115051191304348, 78.61103646086957],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.256161285280765, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_27f2f69220297c55ee881eb4db2ac5ce = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dd2fe4688515dd621bb64a21161d2e0b = $(`<div id="html_dd2fe4688515dd621bb64a21161d2e0b" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 9<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 23<br><b>Avg Capacity:</b> 535.48<br><b>Zone Score:</b> 227.99</div>`)[0];
+                popup_27f2f69220297c55ee881eb4db2ac5ce.setContent(html_dd2fe4688515dd621bb64a21161d2e0b);
+            
+        
+
+        circle_marker_86744573c7976828bb45f2ecc0e477ca.bindPopup(popup_27f2f69220297c55ee881eb4db2ac5ce)
+        ;
+
+        
+    
+    
+            circle_marker_86744573c7976828bb45f2ecc0e477ca.bindTooltip(
+                `<div>
+                     Cluster 9 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d609cc7456823ad6a54c8a860e3f537 = L.circleMarker(
+                [9.361780824050632, 78.84542967594938],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.577155410548935, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_59dc5e4adfea76fef35c7107250e93ab = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ded5adc2d644c3e09eff72b01e14e723 = $(`<div id="html_ded5adc2d644c3e09eff72b01e14e723" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 10<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 79<br><b>Avg Capacity:</b> 459.8<br><b>Zone Score:</b> 231.32</div>`)[0];
+                popup_59dc5e4adfea76fef35c7107250e93ab.setContent(html_ded5adc2d644c3e09eff72b01e14e723);
+            
+        
+
+        circle_marker_7d609cc7456823ad6a54c8a860e3f537.bindPopup(popup_59dc5e4adfea76fef35c7107250e93ab)
+        ;
+
+        
+    
+    
+            circle_marker_7d609cc7456823ad6a54c8a860e3f537.bindTooltip(
+                `<div>
+                     Cluster 10 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ef45b9eb5f024e155f0af86e649cff6 = L.circleMarker(
+                [8.143176537218045, 77.46762368646615],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.773759116314261, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_2c354045e9f5ac843f83798e4da8e85c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7faec5edc8d4402457e620ddf825e29b = $(`<div id="html_7faec5edc8d4402457e620ddf825e29b" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 11<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 266<br><b>Avg Capacity:</b> 377.7<br><b>Zone Score:</b> 310.68</div>`)[0];
+                popup_2c354045e9f5ac843f83798e4da8e85c.setContent(html_7faec5edc8d4402457e620ddf825e29b);
+            
+        
+
+        circle_marker_1ef45b9eb5f024e155f0af86e649cff6.bindPopup(popup_2c354045e9f5ac843f83798e4da8e85c)
+        ;
+
+        
+    
+    
+            circle_marker_1ef45b9eb5f024e155f0af86e649cff6.bindTooltip(
+                `<div>
+                     Cluster 11 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e837f56942a2d8c15e50ccb769e7371 = L.circleMarker(
+                [11.938055396969698, 79.49562036363636],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.756642500341547, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_a6820ac2452e656782602b8ff2d38ea8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_df7de1f728070594bb08c311dc62790c = $(`<div id="html_df7de1f728070594bb08c311dc62790c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 12<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 66<br><b>Avg Capacity:</b> 479.24<br><b>Zone Score:</b> 231.3</div>`)[0];
+                popup_a6820ac2452e656782602b8ff2d38ea8.setContent(html_df7de1f728070594bb08c311dc62790c);
+            
+        
+
+        circle_marker_0e837f56942a2d8c15e50ccb769e7371.bindPopup(popup_a6820ac2452e656782602b8ff2d38ea8)
+        ;
+
+        
+    
+    
+            circle_marker_0e837f56942a2d8c15e50ccb769e7371.bindTooltip(
+                `<div>
+                     Cluster 12 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_89d7e7e7fd1be929812971aa4004d742 = L.circleMarker(
+                [9.579505876190478, 77.95801832857143],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.209514543032252, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_7d25d3d0b14578a51175c098902fd278 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_50fbb62ab318bef36f4653d3f173c5e6 = $(`<div id="html_50fbb62ab318bef36f4653d3f173c5e6" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 13<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 63<br><b>Avg Capacity:</b> 421.23<br><b>Zone Score:</b> 206.29</div>`)[0];
+                popup_7d25d3d0b14578a51175c098902fd278.setContent(html_50fbb62ab318bef36f4653d3f173c5e6);
+            
+        
+
+        circle_marker_89d7e7e7fd1be929812971aa4004d742.bindPopup(popup_7d25d3d0b14578a51175c098902fd278)
+        ;
+
+        
+    
+    
+            circle_marker_89d7e7e7fd1be929812971aa4004d742.bindTooltip(
+                `<div>
+                     Cluster 13 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d8cc15ca5719d344b575860b1ac9496 = L.circleMarker(
+                [10.366153905263156, 77.9717126754386],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.016209992353584, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_70a58d029f764285b88a968a1dcb1f22 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a68114fc398d898a7026fcc83876433d = $(`<div id="html_a68114fc398d898a7026fcc83876433d" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 14<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 114<br><b>Avg Capacity:</b> 401.62<br><b>Zone Score:</b> 229.05</div>`)[0];
+                popup_70a58d029f764285b88a968a1dcb1f22.setContent(html_a68114fc398d898a7026fcc83876433d);
+            
+        
+
+        circle_marker_9d8cc15ca5719d344b575860b1ac9496.bindPopup(popup_70a58d029f764285b88a968a1dcb1f22)
+        ;
+
+        
+    
+    
+            circle_marker_9d8cc15ca5719d344b575860b1ac9496.bindTooltip(
+                `<div>
+                     Cluster 14 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fda88760161a23318aaba86927f8601 = L.circleMarker(
+                [13.127751661428572, 79.90965485999999],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.951766359450842, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_7a747a052eb7048aead12dccc6441c1c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b1768113edab529df9ca1552661fac08 = $(`<div id="html_b1768113edab529df9ca1552661fac08" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 15<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 70<br><b>Avg Capacity:</b> 395.19<br><b>Zone Score:</b> 200.08</div>`)[0];
+                popup_7a747a052eb7048aead12dccc6441c1c.setContent(html_b1768113edab529df9ca1552661fac08);
+            
+        
+
+        circle_marker_2fda88760161a23318aaba86927f8601.bindPopup(popup_7a747a052eb7048aead12dccc6441c1c)
+        ;
+
+        
+    
+    
+            circle_marker_2fda88760161a23318aaba86927f8601.bindTooltip(
+                `<div>
+                     Cluster 15 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa3c9c1a1fe2e5c2e7ef57fb71584bd4 = L.circleMarker(
+                [12.83075704710145, 79.70744783768116],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.315935462032858, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_eabdb7549b5bd1baa7fd6b38ecc92f94 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_97e24ab97f6d5246a4b42122b55bb125 = $(`<div id="html_97e24ab97f6d5246a4b42122b55bb125" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 16<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 138<br><b>Avg Capacity:</b> 432.22<br><b>Zone Score:</b> 255.69</div>`)[0];
+                popup_eabdb7549b5bd1baa7fd6b38ecc92f94.setContent(html_97e24ab97f6d5246a4b42122b55bb125);
+            
+        
+
+        circle_marker_fa3c9c1a1fe2e5c2e7ef57fb71584bd4.bindPopup(popup_eabdb7549b5bd1baa7fd6b38ecc92f94)
+        ;
+
+        
+    
+    
+            circle_marker_fa3c9c1a1fe2e5c2e7ef57fb71584bd4.bindTooltip(
+                `<div>
+                     Cluster 16 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f595e53c123f2384bf83e270d197fee = L.circleMarker(
+                [8.953422661157024, 77.30277093140495],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.211568670481869, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_91ca9dfcf3e78a6f755fd245aa81d3ae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_656d41af4d9aba37b21e65df45109316 = $(`<div id="html_656d41af4d9aba37b21e65df45109316" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 17<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 121<br><b>Avg Capacity:</b> 325.04<br><b>Zone Score:</b> 202.62</div>`)[0];
+                popup_91ca9dfcf3e78a6f755fd245aa81d3ae.setContent(html_656d41af4d9aba37b21e65df45109316);
+            
+        
+
+        circle_marker_8f595e53c123f2384bf83e270d197fee.bindPopup(popup_91ca9dfcf3e78a6f755fd245aa81d3ae)
+        ;
+
+        
+    
+    
+            circle_marker_8f595e53c123f2384bf83e270d197fee.bindTooltip(
+                `<div>
+                     Cluster 17 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_308353b4d607ad4ab9a81a487bf1d5a4 = L.circleMarker(
+                [9.850923522, 78.501038006],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.174350127074323, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_989aecfbb1683bd4693032d83befcb9a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fefa82554f90c63cb4c50def48695bab = $(`<div id="html_fefa82554f90c63cb4c50def48695bab" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 18<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 50<br><b>Avg Capacity:</b> 417.62<br><b>Zone Score:</b> 197.05</div>`)[0];
+                popup_989aecfbb1683bd4693032d83befcb9a.setContent(html_fefa82554f90c63cb4c50def48695bab);
+            
+        
+
+        circle_marker_308353b4d607ad4ab9a81a487bf1d5a4.bindPopup(popup_989aecfbb1683bd4693032d83befcb9a)
+        ;
+
+        
+    
+    
+            circle_marker_308353b4d607ad4ab9a81a487bf1d5a4.bindTooltip(
+                `<div>
+                     Cluster 18 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81ad7780c316c27a379d227fb8f6ea86 = L.circleMarker(
+                [11.750686982089553, 79.75636050149254],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.80019134859055, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_4c96c327dbb2b596538e23f5ec79dbc3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d2c0341be5d6833efb7d44213e8a8535 = $(`<div id="html_d2c0341be5d6833efb7d44213e8a8535" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 19<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 67<br><b>Avg Capacity:</b> 380.27<br><b>Zone Score:</b> 192.31</div>`)[0];
+                popup_4c96c327dbb2b596538e23f5ec79dbc3.setContent(html_d2c0341be5d6833efb7d44213e8a8535);
+            
+        
+
+        circle_marker_81ad7780c316c27a379d227fb8f6ea86.bindPopup(popup_4c96c327dbb2b596538e23f5ec79dbc3)
+        ;
+
+        
+    
+    
+            circle_marker_81ad7780c316c27a379d227fb8f6ea86.bindTooltip(
+                `<div>
+                     Cluster 19 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97583227dd4127c0406e59d8e0a9daf6 = L.circleMarker(
+                [12.927843906530612, 79.18948944816327],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_fb9221dc1cf5c2ee3358252fd157d05f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d42e56e372f9cf51d6b7efed4b76469e = $(`<div id="html_d42e56e372f9cf51d6b7efed4b76469e" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 20<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 245<br><b>Avg Capacity:</b> 101.28<br><b>Zone Score:</b> 187.51</div>`)[0];
+                popup_fb9221dc1cf5c2ee3358252fd157d05f.setContent(html_d42e56e372f9cf51d6b7efed4b76469e);
+            
+        
+
+        circle_marker_97583227dd4127c0406e59d8e0a9daf6.bindPopup(popup_fb9221dc1cf5c2ee3358252fd157d05f)
+        ;
+
+        
+    
+    
+            circle_marker_97583227dd4127c0406e59d8e0a9daf6.bindTooltip(
+                `<div>
+                     Cluster 20 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23463804d4227a252f2737112868d066 = L.circleMarker(
+                [11.240958469230767, 79.33030638461538],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.907387349787183, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_cdfd2023db77c73ca9a514181089fcf5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_14dde4ca93e148f7fc00ff494f36d309 = $(`<div id="html_14dde4ca93e148f7fc00ff494f36d309" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 21<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 26<br><b>Avg Capacity:</b> 298.2<br><b>Zone Score:</b> 134.88</div>`)[0];
+                popup_cdfd2023db77c73ca9a514181089fcf5.setContent(html_14dde4ca93e148f7fc00ff494f36d309);
+            
+        
+
+        circle_marker_23463804d4227a252f2737112868d066.bindPopup(popup_cdfd2023db77c73ca9a514181089fcf5)
+        ;
+
+        
+    
+    
+            circle_marker_23463804d4227a252f2737112868d066.bindTooltip(
+                `<div>
+                     Cluster 21 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af0fb0a78ba145314fd53b95fbef1de1 = L.circleMarker(
+                [11.108627753529412, 77.34125849647059],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_df484404356545b457ec86566b69076c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bc64828c44f0b581e3c27cf23189009d = $(`<div id="html_bc64828c44f0b581e3c27cf23189009d" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 22<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 170<br><b>Avg Capacity:</b> 144.71<br><b>Zone Score:</b> 159.88</div>`)[0];
+                popup_df484404356545b457ec86566b69076c.setContent(html_bc64828c44f0b581e3c27cf23189009d);
+            
+        
+
+        circle_marker_af0fb0a78ba145314fd53b95fbef1de1.bindPopup(popup_df484404356545b457ec86566b69076c)
+        ;
+
+        
+    
+    
+            circle_marker_af0fb0a78ba145314fd53b95fbef1de1.bindTooltip(
+                `<div>
+                     Cluster 22 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a90d2e98bd32b95f9ff7300b71f9727 = L.circleMarker(
+                [11.42956918357488, 78.134712097343],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_ca5055d02117f5394b3e61d9b143b84c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ed7a3ef3b35445de6a381093c3b84868 = $(`<div id="html_ed7a3ef3b35445de6a381093c3b84868" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 23<br><b>Zone:</b> High Zone<br><b>Venue Count:</b> 414<br><b>Avg Capacity:</b> 103.74<br><b>Zone Score:</b> 289.89</div>`)[0];
+                popup_ca5055d02117f5394b3e61d9b143b84c.setContent(html_ed7a3ef3b35445de6a381093c3b84868);
+            
+        
+
+        circle_marker_2a90d2e98bd32b95f9ff7300b71f9727.bindPopup(popup_ca5055d02117f5394b3e61d9b143b84c)
+        ;
+
+        
+    
+    
+            circle_marker_2a90d2e98bd32b95f9ff7300b71f9727.bindTooltip(
+                `<div>
+                     Cluster 23 | High Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fcccb4de0c2e50bef054dd55ffe4b4d1 = L.circleMarker(
+                [11.336328859, 77.709215578],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_70f1014a819d477e827d8ba096642f61 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c6754dce7c3b4400e18975f5955fb282 = $(`<div id="html_c6754dce7c3b4400e18975f5955fb282" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 24<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 100<br><b>Avg Capacity:</b> 110.29<br><b>Zone Score:</b> 104.11</div>`)[0];
+                popup_70f1014a819d477e827d8ba096642f61.setContent(html_c6754dce7c3b4400e18975f5955fb282);
+            
+        
+
+        circle_marker_fcccb4de0c2e50bef054dd55ffe4b4d1.bindPopup(popup_70f1014a819d477e827d8ba096642f61)
+        ;
+
+        
+    
+    
+            circle_marker_fcccb4de0c2e50bef054dd55ffe4b4d1.bindTooltip(
+                `<div>
+                     Cluster 24 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a37fa34db1ede73be69b64cb5b65ca48 = L.circleMarker(
+                [12.232639745679013, 79.06695324691357],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_43514fca82ca62da79c2b97cf5b618bd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a8f96afa569a5649751af9562974e5b5 = $(`<div id="html_a8f96afa569a5649751af9562974e5b5" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 25<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 243<br><b>Avg Capacity:</b> 88.08<br><b>Zone Score:</b> 181.03</div>`)[0];
+                popup_43514fca82ca62da79c2b97cf5b618bd.setContent(html_a8f96afa569a5649751af9562974e5b5);
+            
+        
+
+        circle_marker_a37fa34db1ede73be69b64cb5b65ca48.bindPopup(popup_43514fca82ca62da79c2b97cf5b618bd)
+        ;
+
+        
+    
+    
+            circle_marker_a37fa34db1ede73be69b64cb5b65ca48.bindTooltip(
+                `<div>
+                     Cluster 25 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2b0e0b144002aa958bf5c0bd94d45c7 = L.circleMarker(
+                [10.817663178968251, 78.6911399718254],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_6f4b04bbfccb9765feab9682e3de544e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b1b180731b10142e6cba8bc2ca63a097 = $(`<div id="html_b1b180731b10142e6cba8bc2ca63a097" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 26<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 252<br><b>Avg Capacity:</b> 96.94<br><b>Zone Score:</b> 189.98</div>`)[0];
+                popup_6f4b04bbfccb9765feab9682e3de544e.setContent(html_b1b180731b10142e6cba8bc2ca63a097);
+            
+        
+
+        circle_marker_e2b0e0b144002aa958bf5c0bd94d45c7.bindPopup(popup_6f4b04bbfccb9765feab9682e3de544e)
+        ;
+
+        
+    
+    
+            circle_marker_e2b0e0b144002aa958bf5c0bd94d45c7.bindTooltip(
+                `<div>
+                     Cluster 26 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_64833b445a42612315406426b4047f03 = L.circleMarker(
+                [11.73070997, 78.9632986575],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_4ac78f9efb921379e36ac6f3b33e3a67 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_02207873e40f9925d357ccfaaddcb7cb = $(`<div id="html_02207873e40f9925d357ccfaaddcb7cb" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 27<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 40<br><b>Avg Capacity:</b> 113.5<br><b>Zone Score:</b> 69.4</div>`)[0];
+                popup_4ac78f9efb921379e36ac6f3b33e3a67.setContent(html_02207873e40f9925d357ccfaaddcb7cb);
+            
+        
+
+        circle_marker_64833b445a42612315406426b4047f03.bindPopup(popup_4ac78f9efb921379e36ac6f3b33e3a67)
+        ;
+
+        
+    
+    
+            circle_marker_64833b445a42612315406426b4047f03.bindTooltip(
+                `<div>
+                     Cluster 27 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7f16412c77f5397c49033ce5133eb9ce = L.circleMarker(
+                [12.537536624299069, 78.57898900467289],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_4bedb5791e02ee3a5fc1a551896f7832 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0ef04a2e6e3c1e2278802656bbcda51c = $(`<div id="html_0ef04a2e6e3c1e2278802656bbcda51c" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 28<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 107<br><b>Avg Capacity:</b> 106.62<br><b>Zone Score:</b> 106.85</div>`)[0];
+                popup_4bedb5791e02ee3a5fc1a551896f7832.setContent(html_0ef04a2e6e3c1e2278802656bbcda51c);
+            
+        
+
+        circle_marker_7f16412c77f5397c49033ce5133eb9ce.bindPopup(popup_4bedb5791e02ee3a5fc1a551896f7832)
+        ;
+
+        
+    
+    
+            circle_marker_7f16412c77f5397c49033ce5133eb9ce.bindTooltip(
+                `<div>
+                     Cluster 28 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c5d2cc6543cbae32893f087fd54f241 = L.circleMarker(
+                [9.81215542, 77.35008512],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.13449264405786, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_3ded9b9fe6f6fef3743b96027c3188c2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bc24fc430de53acc3597a8503a68c6fe = $(`<div id="html_bc24fc430de53acc3597a8503a68c6fe" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 29<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 5<br><b>Avg Capacity:</b> 235.2<br><b>Zone Score:</b> 97.08</div>`)[0];
+                popup_3ded9b9fe6f6fef3743b96027c3188c2.setContent(html_bc24fc430de53acc3597a8503a68c6fe);
+            
+        
+
+        circle_marker_6c5d2cc6543cbae32893f087fd54f241.bindPopup(popup_3ded9b9fe6f6fef3743b96027c3188c2)
+        ;
+
+        
+    
+    
+            circle_marker_6c5d2cc6543cbae32893f087fd54f241.bindTooltip(
+                `<div>
+                     Cluster 29 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_36aa6d387b2b7529f225934271ebeb9b = L.circleMarker(
+                [12.3661684, 78.39510495],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_b5523882399702b244c3f4ac60d496ee = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9ec9b6c8df8388587c363d5838b67620 = $(`<div id="html_9ec9b6c8df8388587c363d5838b67620" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 30<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 6<br><b>Avg Capacity:</b> 94.67<br><b>Zone Score:</b> 41.47</div>`)[0];
+                popup_b5523882399702b244c3f4ac60d496ee.setContent(html_9ec9b6c8df8388587c363d5838b67620);
+            
+        
+
+        circle_marker_36aa6d387b2b7529f225934271ebeb9b.bindPopup(popup_b5523882399702b244c3f4ac60d496ee)
+        ;
+
+        
+    
+    
+            circle_marker_36aa6d387b2b7529f225934271ebeb9b.bindTooltip(
+                `<div>
+                     Cluster 30 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8881ef0f1dc229da651c75fc78dc5a4 = L.circleMarker(
+                [12.330523404580152, 78.19583532900764],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_9b7a05a63444f79bdb3ffd79cc071591 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_168bee2d441d848bf570b44d3b833a90 = $(`<div id="html_168bee2d441d848bf570b44d3b833a90" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 31<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 131<br><b>Avg Capacity:</b> 90.69<br><b>Zone Score:</b> 114.88</div>`)[0];
+                popup_9b7a05a63444f79bdb3ffd79cc071591.setContent(html_168bee2d441d848bf570b44d3b833a90);
+            
+        
+
+        circle_marker_d8881ef0f1dc229da651c75fc78dc5a4.bindPopup(popup_9b7a05a63444f79bdb3ffd79cc071591)
+        ;
+
+        
+    
+    
+            circle_marker_d8881ef0f1dc229da651c75fc78dc5a4.bindTooltip(
+                `<div>
+                     Cluster 31 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fd6ca2dc1f978d26b763ae55584156ea = L.circleMarker(
+                [10.808502571923077, 79.12158087692308],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_aa5c3550dcb942597e5a1a74855ceb6d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2aacfb5f53c0ca7411595a6943d83cdc = $(`<div id="html_2aacfb5f53c0ca7411595a6943d83cdc" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 32<br><b>Zone:</b> Medium Zone<br><b>Venue Count:</b> 260<br><b>Avg Capacity:</b> 74.58<br><b>Zone Score:</b> 185.83</div>`)[0];
+                popup_aa5c3550dcb942597e5a1a74855ceb6d.setContent(html_2aacfb5f53c0ca7411595a6943d83cdc);
+            
+        
+
+        circle_marker_fd6ca2dc1f978d26b763ae55584156ea.bindPopup(popup_aa5c3550dcb942597e5a1a74855ceb6d)
+        ;
+
+        
+    
+    
+            circle_marker_fd6ca2dc1f978d26b763ae55584156ea.bindTooltip(
+                `<div>
+                     Cluster 32 | Medium Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_837426ffd7438e23a3a2b8d89e70b93d = L.circleMarker(
+                [11.234185188, 78.877385894],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_80e38664493913cfa707e6a5213a4d0e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0514985a5fb0d01ce759747e0a654dee = $(`<div id="html_0514985a5fb0d01ce759747e0a654dee" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 33<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 50<br><b>Avg Capacity:</b> 91.29<br><b>Zone Score:</b> 66.51</div>`)[0];
+                popup_80e38664493913cfa707e6a5213a4d0e.setContent(html_0514985a5fb0d01ce759747e0a654dee);
+            
+        
+
+        circle_marker_837426ffd7438e23a3a2b8d89e70b93d.bindPopup(popup_80e38664493913cfa707e6a5213a4d0e)
+        ;
+
+        
+    
+    
+            circle_marker_837426ffd7438e23a3a2b8d89e70b93d.bindTooltip(
+                `<div>
+                     Cluster 33 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8786d568c65e33a2db4c2194e335dd56 = L.circleMarker(
+                [11.399872868085106, 76.72615524893617],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_8183500c0d685d16b26feb5f71bf16ca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4ea47a093a324b24aaec54af8628282e = $(`<div id="html_4ea47a093a324b24aaec54af8628282e" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 34<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 94<br><b>Avg Capacity:</b> 56.8<br><b>Zone Score:</b> 79.12</div>`)[0];
+                popup_8183500c0d685d16b26feb5f71bf16ca.setContent(html_4ea47a093a324b24aaec54af8628282e);
+            
+        
+
+        circle_marker_8786d568c65e33a2db4c2194e335dd56.bindPopup(popup_8183500c0d685d16b26feb5f71bf16ca)
+        ;
+
+        
+    
+    
+            circle_marker_8786d568c65e33a2db4c2194e335dd56.bindTooltip(
+                `<div>
+                     Cluster 34 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47273e242ca6e2f2ee667df8964b83ef = L.circleMarker(
+                [11.15917013, 77.952246215],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_344bd3e4f1a575c15480ebcd36446568 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_518c8e74d613da179723be610100301d = $(`<div id="html_518c8e74d613da179723be610100301d" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 35<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 20<br><b>Avg Capacity:</b> 29.5<br><b>Zone Score:</b> 23.8</div>`)[0];
+                popup_344bd3e4f1a575c15480ebcd36446568.setContent(html_518c8e74d613da179723be610100301d);
+            
+        
+
+        circle_marker_47273e242ca6e2f2ee667df8964b83ef.bindPopup(popup_344bd3e4f1a575c15480ebcd36446568)
+        ;
+
+        
+    
+    
+            circle_marker_47273e242ca6e2f2ee667df8964b83ef.bindTooltip(
+                `<div>
+                     Cluster 35 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eaee516f137db1a87ef36e6962df41d5 = L.circleMarker(
+                [11.75082658, 79.57508962],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.41242200633504, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_d4ca03f438aa348cad73f73aed6b2da9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8cbf2c54d0969a2677c547cd9a7716e1 = $(`<div id="html_8cbf2c54d0969a2677c547cd9a7716e1" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 36<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 5<br><b>Avg Capacity:</b> 343.4<br><b>Zone Score:</b> 140.36</div>`)[0];
+                popup_d4ca03f438aa348cad73f73aed6b2da9.setContent(html_8cbf2c54d0969a2677c547cd9a7716e1);
+            
+        
+
+        circle_marker_eaee516f137db1a87ef36e6962df41d5.bindPopup(popup_d4ca03f438aa348cad73f73aed6b2da9)
+        ;
+
+        
+    
+    
+            circle_marker_eaee516f137db1a87ef36e6962df41d5.bindTooltip(
+                `<div>
+                     Cluster 36 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8f5f31514eac86dc2cdc52c70a46578 = L.circleMarker(
+                [11.113374035714283, 76.31588575],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_d774d864f638d3b8c4cdd04351eb5d36 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_54a44e5bb10da85505017c87c02b2a39 = $(`<div id="html_54a44e5bb10da85505017c87c02b2a39" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 37<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 14<br><b>Avg Capacity:</b> 24.5<br><b>Zone Score:</b> 18.2</div>`)[0];
+                popup_d774d864f638d3b8c4cdd04351eb5d36.setContent(html_54a44e5bb10da85505017c87c02b2a39);
+            
+        
+
+        circle_marker_a8f5f31514eac86dc2cdc52c70a46578.bindPopup(popup_d774d864f638d3b8c4cdd04351eb5d36)
+        ;
+
+        
+    
+    
+            circle_marker_a8f5f31514eac86dc2cdc52c70a46578.bindTooltip(
+                `<div>
+                     Cluster 37 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9425bc814949b89ed116d17b35bb7cc9 = L.circleMarker(
+                [11.500692128571428, 76.48197068571429],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.55, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_4d52b42c0db8101bc9796a67188e2da3);
+        
+    
+        var popup_c5136308b14930ac970c1b22d9939b12 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_10d56890da6873dd7550f72a8620e353 = $(`<div id="html_10d56890da6873dd7550f72a8620e353" style="width: 100.0%; height: 100.0%;"><b>Cluster:</b> 38<br><b>Zone:</b> Low Zone<br><b>Venue Count:</b> 7<br><b>Avg Capacity:</b> 0.0<br><b>Zone Score:</b> 4.2</div>`)[0];
+                popup_c5136308b14930ac970c1b22d9939b12.setContent(html_10d56890da6873dd7550f72a8620e353);
+            
+        
+
+        circle_marker_9425bc814949b89ed116d17b35bb7cc9.bindPopup(popup_c5136308b14930ac970c1b22d9939b12)
+        ;
+
+        
+    
+    
+            circle_marker_9425bc814949b89ed116d17b35bb7cc9.bindTooltip(
+                `<div>
+                     Cluster 38 | Low Zone
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

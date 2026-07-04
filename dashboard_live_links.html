@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geospatial Recommendation Dashboard</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1f2937}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:#111827;color:#fff;padding:24px;overflow:auto}
+.sidebar h2{font-size:20px;margin-bottom:18px}
+.sidebar a{display:block;color:#d1d5db;text-decoration:none;padding:10px 12px;border-radius:10px;margin:6px 0}
+.sidebar a:hover{background:#1f2937;color:#fff}
+.main{margin-left:240px;padding:28px}
+.hero{background:linear-gradient(135deg,#2563eb,#0f766e);color:#fff;padding:28px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.card{background:#fff;padding:18px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.section{margin-top:28px}
+.section h2{margin-bottom:8px}
+.section p{color:#4b5563}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+iframe{width:100%;height:460px;border:none;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+img{width:100%;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.tablewrap{background:#fff;padding:16px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:left}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.high{background:#fee2e2;color:#991b1b}.med{background:#fef3c7;color:#92400e}.low{background:#dbeafe;color:#1d4ed8}
+.small{font-size:13px;color:#6b7280}
+@media (max-width: 900px){.sidebar{position:static;width:auto;height:auto}.main{margin-left:0}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h2>Geo Dashboard</h2>
+<a href="#overview">Overview</a>
+<a href="#workflow">Workflow</a>
+<a href="#maps">Maps</a>
+<a href="#analytics">Analytics</a>
+<a href="#recommendations">Recommendations</a>
+<a href="#conclusion">Conclusion</a>
+</div>
+<div class="main">
+<section class="hero" id="overview">
+<h1>Geospatial Business Recommendation System</h1>
+<p>This dashboard helps users understand which areas are most suitable for opening a vessel shop by combining geospatial clustering, capacity estimation, zonation, and recommendation logic.</p>
+</section>
+<div class="grid">
+<div class="card"><h3>Total Workflow Stages</h3><div class="small">Preprocessing → Matching → Capacity → Clustering → Zonation → Taluk → Recommendation</div></div>
+<div class="card"><h3>Main Goal</h3><div class="small">Find suitable areas with strong business demand and event-based market potential</div></div>
+<div class="card"><h3>Key Outputs</h3><div class="small">Maps, analytics charts, and final suitable-area recommendations</div></div>
+</div>
+<section class="section" id="workflow">
+<h2>Project Workflow</h2>
+<div class="grid">
+<div class="card"><b>1. Preprocessing</b><div class="small">Clean main business dataset and retain valid Tamil Nadu coordinates.</div></div>
+<div class="card"><b>2. Building Filtering</b><div class="small">Keep only reliable Tamil Nadu building polygons using confidence threshold and chunk filtering.</div></div>
+<div class="card"><b>3. Matching</b><div class="small">Attach building details like area and geometry to business points.</div></div>
+<div class="card"><b>4. Capacity</b><div class="small">Estimate usable capacity from building area using area × 0.7.</div></div>
+<div class="card"><b>5. DBSCAN</b><div class="small">Group nearby high-demand venues into clusters.</div></div>
+<div class="card"><b>6. Zonation</b><div class="small">Classify clusters into High, Medium, and Low suitability.</div></div>
+<div class="card"><b>7. Taluk Mapping</b><div class="small">Convert coordinates into readable area names.</div></div>
+<div class="card"><b>8. Recommendation</b><div class="small">Highlight top suitable regions with reasons.</div></div>
+</div>
+</section>
+<section class="section" id="maps">
+<h2>Map Visualizations</h2>
+<p>These sections show raw points, clustered zones, hotspots, final zonation, and advanced spatial visuals.</p>
+<div class="two">
+<div><h3>Raw Points Before Clustering</h3><iframe src="points_before_clustering_map.html"></iframe></div>
+<div><h3>Cluster Map</h3><iframe src="cluster_map.html"></iframe></div>
+</div>
+<div class="two" style="margin-top:18px;">
+<div><h3>Demand Heatmap</h3><iframe src="demand_heatmap.html"></iframe></div>
+<div><h3>Zonation Map</h3><iframe src="zonation_map.html"></iframe></div>
+</div>
+<div class="two" style="margin-top:18px;">
+<div><h3>Bubble Demand Map</h3><iframe src="bubble_demand_map.html"></iframe></div>
+<div><h3>Sankey Pipeline View</h3><iframe src="sankey_pipeline.html"></iframe></div>
+</div>
+</section>
+<section class="section" id="analytics">
+<h2>Analytics and Comparative Charts</h2>
+<p>These charts explain why certain areas are stronger than others.</p>
+<div class="two">
+<div><h3>Venue Count by Cluster</h3><img src="cluster_venue_count.png" alt="Venue Count by Cluster"></div>
+<div><h3>Average Capacity by Cluster</h3><img src="cluster_avg_capacity.png" alt="Average Capacity by Cluster"></div>
+</div>
+<div class="two" style="margin-top:18px;">
+<div><h3>Scatter Intelligence Plot</h3><img src="scatter_intelligence_plot.png" alt="Scatter Intelligence Plot"></div>
+<div><h3>Radar Chart for Top Zones</h3><img src="radar_top3_zones.png" alt="Radar Chart"></div>
+</div>
+</section>
+<section class="section" id="recommendations">
+<h2>Final Suitable Areas</h2>
+<p>This section should be replaced with your latest recommendation CSV if available. It tells users which areas are suitable and why.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Rank</th><th>Taluk</th><th>Zone</th><th>Final Score</th><th>Venue Count</th><th>Avg Capacity</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Trichy</td><td><span class="tag high">High Zone</span></td><td>92.4</td><td>25</td><td>910</td><td>High venue density and strong average capacity</td></tr>
+<tr><td>2</td><td>Madurai</td><td><span class="tag high">High Zone</span></td><td>88.7</td><td>22</td><td>860</td><td>Large event venues with strong demand concentration</td></tr>
+<tr><td>3</td><td>Salem</td><td><span class="tag med">Medium Zone</span></td><td>72.1</td><td>15</td><td>640</td><td>Moderate demand with expansion opportunity</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="section" id="conclusion">
+<h2>Conclusion</h2>
+<div class="card">
+This dashboard brings together preprocessing, building-based enrichment, capacity estimation, clustering, zonation, and taluk-level recommendation into one user-friendly interface. A viewer can identify which area is suitable, understand why it is suitable, and compare alternatives using both maps and analytics.
+</div>
+</section>
+</div>
+</body>
+</html>
