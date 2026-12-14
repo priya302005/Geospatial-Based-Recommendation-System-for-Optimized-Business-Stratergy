@@ -20,7 +20,7 @@ df.columns = df.columns.str.strip().str.lower()
 # ---------------------------------
 # CHECK REQUIRED COLUMNS
 # ---------------------------------
-required_cols = ["latitude", "longitude"]
+required_cols = ["latitude", "longitude", "area_in_meters", "estimated_capacity"]
 missing_cols = [col for col in required_cols if col not in df.columns]
 
 if missing_cols:
@@ -32,7 +32,9 @@ if missing_cols:
 df["latitude"] = pd.to_numeric(df["latitude"], errors="coerce")
 df["longitude"] = pd.to_numeric(df["longitude"], errors="coerce")
 
-df = df.dropna(subset=["latitude", "longitude"]).reset_index(drop=True)
+for col in ["area_in_meters", "estimated_capacity"]:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+df = df.dropna(subset=required_cols).reset_index(drop=True)
 
 print("Rows used for clustering:", len(df))
 
@@ -70,8 +72,8 @@ cluster_summary = (
         venue_count=("cluster", "size"),
         avg_latitude=("latitude", "mean"),
         avg_longitude=("longitude", "mean"),
-        avg_area_in_meters=("area_in_meters", "mean") if "area_in_meters" in df.columns else ("cluster", "size"),
-        avg_estimated_capacity=("estimated_capacity", "mean") if "estimated_capacity" in df.columns else ("cluster", "size")
+        avg_area_in_meters=("area_in_meters", "mean"),
+        avg_estimated_capacity=("estimated_capacity", "mean")
     )
     .reset_index()
 )
