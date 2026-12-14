@@ -6,6 +6,8 @@ from sklearn.preprocessing import StandardScaler
 # INPUT / OUTPUT
 # ---------------------------------
 INPUT_FILE = "wedding_hotel_filtered.csv"
+
+
 OUTPUT_FILE = "wedding_hotel_clustered.csv"
 SUMMARY_FILE = "wedding_hotel_cluster_summary.csv"
 
