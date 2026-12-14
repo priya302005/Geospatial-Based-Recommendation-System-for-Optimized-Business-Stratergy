@@ -20,10 +20,20 @@ df["avg_capacity"] = df["avg_capacity"].fillna(0)
 # ---------------------------------
 # CREATE SCORE (REVENUE BASED)
 # ---------------------------------
+def normalize(column):
+    values = pd.to_numeric(column, errors="raise")
+    if values.isna().any() or (values < 0).any():
+        raise ValueError("Invalid scoring feature")
+    span = values.max() - values.min()
+    return (values - values.min()) / span if span > 0 else values * 0
+
+if df.empty:
+    raise ValueError("No clusters available for scoring")
+
 df["revenue_score"] = (
-    df["venue_count"] * 0.3 + 
-    df["avg_capacity"] * 0.7
-)
+    normalize(df["venue_count"]) * 0.3 + 
+    normalize(df["avg_capacity"]) * 0.7
+) * 100
 
 # ---------------------------------
 # CREATE ZONES
