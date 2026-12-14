@@ -1,15 +1,19 @@
 import subprocess
+import sys
+from pathlib import Path
 
-print("Step 1: Running DBSCAN Clustering...")
-subprocess.run(["python", "revenue_based_dbscan.py"])
+base = Path(__file__).resolve().parent
+if not (base / "wedding_hotel_filtered.csv").is_file():
+    raise SystemExit("Missing wedding_hotel_filtered.csv; run preprocessing first.")
 
-print("Step 2: Creating Demand Zones...")
-subprocess.run(["python", "zonation.py"])
-
-print("Step 3: Generating Map...")
-subprocess.run(["python", "map_visualization.py"])
-
-print("Step 4: Generating Recommendations...")
-subprocess.run(["python", "taluk_wedding_dbscan.py"])
-
-print("✅ Project Execution Completed!")
+scripts = [
+    "wedding_hotel_dbscan.py", "zonation.py", "map_visualization.py",
+    "generate_heatmap.py", "zonation_map.py", "bubble_demand_map.py",
+    "generate_cluster_summary_charts.py", "scatter_intelligence_plot.py",
+    "revenue_based_dbscan.py", "revenue_zonation.py", "generate_revenue_map.py",
+    "generate_final_recommendation_table.py", "build_entire_dashboard.py",
+]
+for script in scripts:
+    print(f"Running {script}...", flush=True)
+    subprocess.run([sys.executable, str(base / script)], cwd=base, check=True)
+print("Project execution completed.")
